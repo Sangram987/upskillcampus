@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>(function(){var t;try{t=localStorage.getItem("multiclient_theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin dashboard demo on MultiClient service marketplace.">
+  <title>Admin Dashboard — MultiClient</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="js/vendor/chart.umd.min.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/analytics-data.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/sidebar.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body class="is-dashboard" data-dashboard="admin">
+  <div class="dash-shell" id="dashShell">
+    <aside class="dash-sidebar" id="dashSidebar"></aside>
+    <div class="dash-backdrop" id="dashBackdrop"></div>
+
+    <div class="dash-content-wrap">
+      <header class="dash-topbar" id="dashTopbar"></header>
+
+      <main class="dash-main">
+        <!-- OVERVIEW -->
+        <section class="dash-view" data-dash-view="overview">
+          <div class="dash-page-head">
+            <div>
+              <h1>Admin overview</h1>
+              <p>Platform totals, moderation controls and sample analytics across MultiClient.</p>
+            </div>
+            <span class="demo-badge">Demo preview — no server auth yet</span>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Total users</span><span class="stat-icon" data-icon="users" data-icon-size="17"></span></div>
+              <strong class="stat-value" id="adminTotalUsers">0</strong>
+              <span class="stat-meta">Stored locally</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Merchants</span><span class="stat-icon red" data-icon="store" data-icon-size="17"></span></div>
+              <strong class="stat-value" id="adminTotalMerchants">0</strong>
+              <span class="stat-meta">Active provider accounts</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Services</span><span class="stat-icon green" data-icon="briefcase" data-icon-size="17"></span></div>
+              <strong class="stat-value" id="adminTotalServices">0</strong>
+              <span class="stat-meta">Listings in marketplace</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Bookings</span><span class="stat-icon amber" data-icon="calendar-check" data-icon-size="17"></span></div>
+              <strong class="stat-value" id="adminTotalBookings">0</strong>
+              <span class="stat-meta">Requests in this browser</span>
+            </article>
+          </div>
+
+          <div class="charts-toolbar">
+            <div class="charts-toolbar-left">
+              <span class="demo-badge" data-period-badge>Test data &middot; Last 30 days</span>
+              <span class="muted" style="font-size:.82rem">Platform chart series are illustrative sample data.</span>
+            </div>
+            <select class="filter-control" data-period-select aria-label="Select analytics period">
+              <option value="7d">Last 7 days</option>
+              <option value="30d" selected>Last 30 days</option>
+              <option value="90d">Last 90 days</option>
+              <option value="12m">Last 12 months</option>
+            </select>
+          </div>
+
+          <div class="charts-grid">
+            <article class="chart-card span-8">
+              <div class="chart-card-head">
+                <div><h3>Platform revenue overview</h3><p>Sample GMV trend over selected period</p></div>
+              </div>
+              <div class="chart-canvas-wrap"><canvas id="aRevenueChart"></canvas></div>
+            </article>
+            <article class="chart-card span-4">
+              <div class="chart-card-head">
+                <div><h3>Booking status distribution</h3><p>Sample platform status split</p></div>
+              </div>
+              <div class="chart-canvas-wrap"><canvas id="aStatusChart"></canvas></div>
+            </article>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><h2>Recent bookings</h2><p>Live booking requests stored in this browser.</p></div>
+              <button class="btn btn-outline btn-sm" type="button" data-view-target="bookings">All bookings</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Service</th><th>Provider</th><th>Date</th><th>Price</th><th>Status</th></tr></thead>
+                <tbody id="adminOverviewBookings"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="dash-view" data-dash-view="analytics" hidden>
+          <div class="dash-page-head">
+            <div><h1>Platform analytics</h1><p>Explore sample bookings, categories and merchant volume.</p></div>
+            <select class="filter-control" data-period-select aria-label="Select period" style="width:auto;min-width:160px;min-height:38px">
+              <option value="7d">Last 7 days</option>
+              <option value="30d" selected>Last 30 days</option>
+              <option value="90d">Last 90 days</option>
+              <option value="12m">Last 12 months</option>
+            </select>
+          </div>
+          <div class="charts-grid">
+            <article class="chart-card span-12">
+              <div class="chart-card-head"><div><h3>Booking analytics</h3><p>Confirmed, pending and completed bookings</p></div></div>
+              <div class="chart-canvas-wrap tall"><canvas id="aBookingsChart"></canvas></div>
+            </article>
+            <article class="chart-card">
+              <div class="chart-card-head"><div><h3>Service category performance</h3><p>Bookings by category (sample data)</p></div></div>
+              <div class="chart-canvas-wrap"><canvas id="aCategoryChart"></canvas></div>
+            </article>
+            <article class="chart-card">
+              <div class="chart-card-head"><div><h3>Top merchant popularity</h3><p>Most booked sample studios</p></div></div>
+              <div class="chart-canvas-wrap"><canvas id="aPopularityChart"></canvas></div>
+            </article>
+            <article class="chart-card span-12">
+              <div class="chart-card-head"><div><h3>Merchant performance trend</h3><p>Sample revenue alongside completed volume</p></div></div>
+              <div class="chart-canvas-wrap tall"><canvas id="aPerformanceChart"></canvas></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- USERS -->
+        <section class="dash-view" data-dash-view="users" hidden>
+          <div class="dash-page-head"><div><h1>Users</h1><p>Accounts stored locally in this browser demo.</p></div></div>
+          <section class="panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Business</th></tr></thead>
+                <tbody id="adminUsersBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- MERCHANTS -->
+        <section class="dash-view" data-dash-view="merchants" hidden>
+          <div class="dash-page-head"><div><h1>Merchants</h1><p>Registered service providers and their listing counts.</p></div></div>
+          <section class="panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Business / Owner</th><th>Email</th><th>Services</th><th>Status</th></tr></thead>
+                <tbody id="adminMerchantsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- SERVICES MODERATION -->
+        <section class="dash-view" data-dash-view="services" hidden>
+          <div class="dash-page-head"><div><h1>Services moderation</h1><p>Hide or restore listings in the local marketplace.</p></div></div>
+          <section class="panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Service</th><th>Provider</th><th>Price</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="adminServicesBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="dash-view" data-dash-view="categories" hidden>
+          <div class="dash-page-head"><div><h1>Categories</h1><p>Active service distribution across marketplace categories.</p></div></div>
+          <section class="panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Category</th><th>Listings</th><th>Status</th></tr></thead>
+                <tbody id="adminCategoriesBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- BOOKINGS -->
+        <section class="dash-view" data-dash-view="bookings" hidden>
+          <div class="dash-page-head"><div><h1>Bookings</h1><p>All booking requests saved in this browser.</p></div></div>
+          <section class="panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Service</th><th>Provider</th><th>Schedule</th><th>Price</th><th>Status</th></tr></thead>
+                <tbody id="adminBookingsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="dash-view" data-dash-view="reviews" hidden>
+          <div class="dash-page-head"><div><h1>Reviews</h1><p>Customer feedback posted on completed bookings.</p></div></div>
+          <section class="panel"><div id="adminReviewsList"></div></section>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="dash-view" data-dash-view="reports" hidden>
+          <div class="dash-page-head"><div><h1>Reports</h1><p>Platform reporting placeholder for backend integration.</p></div></div>
+          <section class="panel">
+            <div class="empty-state">
+              <span class="empty-state-icon" data-icon="file-text" data-icon-size="20"></span>
+              <strong>Automated reporting ready for backend</strong>
+              <span>Exportable CSV/PDF admin reports will connect to MongoDB aggregations in a later phase.</span>
+            </div>
+          </section>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="dash-view" data-dash-view="settings" hidden>
+          <div class="dash-page-head"><div><h1>Settings</h1><p>Demo admin display preferences.</p></div></div>
+          <section class="panel" style="max-width:600px;display:grid;gap:16px">
+            <div class="form-group" style="margin-bottom:0">
+              <label for="adminThemeSelect">Color theme</label>
+              <select class="filter-control" id="adminThemeSelect">
+                <option value="dark">Dark theme (#0B0F14)</option>
+                <option value="light">Light theme (#F6F7F4)</option>
+              </select>
+            </div>
+            <div class="demo-note" style="margin:0"><strong>Security note:</strong> Role-based authentication and server-side guards will be added when connecting Express APIs and MongoDB.</div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

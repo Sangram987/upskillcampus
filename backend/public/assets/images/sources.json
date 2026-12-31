@@ -1,0 +1,101 @@
+[
+  {
+    "file": "hero-main.webp",
+    "label": "Electrician inspecting electrical panel in modern home",
+    "source": "Unsplash (photo-1621905251189-08b45d6a269e)",
+    "url": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1800&q=85",
+    "page": "https://unsplash.com/photos/man-in-red-polo-shirt-holding-black-power-tool-805860166",
+    "dimensions": "1600x1000",
+    "sizeKB": 87.7
+  },
+  {
+    "file": "hero-secondary.webp",
+    "label": "Professional home cleaning service in bright living room",
+    "source": "Unsplash (photo-1581578731548-c64695cc6952)",
+    "url": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1400&q=85",
+    "page": "https://unsplash.com/",
+    "dimensions": "1200x800",
+    "sizeKB": 34.5
+  },
+  {
+    "file": "cat-technology.webp",
+    "label": "Software developer coding on laptop",
+    "source": "Pexels (4974912)",
+    "url": "https://images.pexels.com/photos/4974912/pexels-photo-4974912.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "page": "https://www.pexels.com/photo/4974912/",
+    "dimensions": "960x600",
+    "sizeKB": 46.0
+  },
+  {
+    "file": "cat-home-services.webp",
+    "label": "Home deep cleaning and sofa care",
+    "source": "Unsplash (photo-1628177142898-93e36e4e3a50)",
+    "url": "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=1200&q=85",
+    "page": "https://unsplash.com/",
+    "dimensions": "960x600",
+    "sizeKB": 31.4
+  },
+  {
+    "file": "cat-beauty-wellness.webp",
+    "label": "Beauty salon and hair styling session",
+    "source": "Unsplash (photo-1560066984-138dadb4c035)",
+    "url": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85",
+    "page": "https://unsplash.com/",
+    "dimensions": "960x600",
+    "sizeKB": 61.6
+  },
+  {
+    "file": "cat-repairs.webp",
+    "label": "Technician servicing appliance and equipment",
+    "source": "Unsplash (photo-1581092160607-ee22621dd758)",
+    "url": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85",
+    "page": "https://unsplash.com/",
+    "dimensions": "960x600",
+    "sizeKB": 44.6
+  },
+  {
+    "file": "cat-education.webp",
+    "label": "Tutor guiding student at workspace",
+    "source": "Pexels (5311406)",
+    "url": "https://images.pexels.com/photos/5311406/pexels-photo-5311406.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "page": "https://www.pexels.com/photo/5311406/",
+    "dimensions": "960x600",
+    "sizeKB": 31.6
+  },
+  {
+    "file": "cat-events.webp",
+    "label": "Photographer working with camera and laptop",
+    "source": "Pexels (6893930)",
+    "url": "https://images.pexels.com/photos/6893930/pexels-photo-6893930.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "page": "https://www.pexels.com/photo/6893930/",
+    "dimensions": "960x600",
+    "sizeKB": 19.5
+  },
+  {
+    "file": "cat-business.webp",
+    "label": "Professional modern office and business tools",
+    "source": "Unsplash (photo-1558494949-ef010cbdcc31)",
+    "url": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85",
+    "page": "https://unsplash.com/",
+    "dimensions": "960x600",
+    "sizeKB": 108.8
+  },
+  {
+    "file": "cat-automotive.webp",
+    "label": "Skilled technician performing maintenance inspection",
+    "source": "Pexels (6720502)",
+    "url": "https://images.pexels.com/photos/6720502/pexels-photo-6720502.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "page": "https://www.pexels.com/photo/6720502/",
+    "dimensions": "960x600",
+    "sizeKB": 50.1
+  },
+  {
+    "file": "provider-spotlight.webp",
+    "label": "Hair styling and customer care in salon",
+    "source": "Unsplash (photo-1521590832167-7bcbfaa6381f)",
+    "url": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1400&q=85",
+    "page": "https://unsplash.com/",
+    "dimensions": "1200x800",
+    "sizeKB": 46.5
+  }
+]

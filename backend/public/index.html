@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>(function(){var t;try{t=localStorage.getItem("multiclient_theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover trusted service providers, compare prices and book the services you need with confidence on MultiClient.">
+  <title>MultiClient — Find the Right Professional for Every Job</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/services.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/router.js" defer></script>
+</head>
+<body>
+  <header data-site-header></header>
+
+  <main>
+    <!-- Premium Full-Width Photographic Hero Section -->
+    <section class="hero hero-fullbleed" id="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 1440px)" srcset="assets/images/hero-banner-1920.webp" type="image/webp">
+          <source media="(min-width: 1024px)" srcset="assets/images/hero-banner-1440.webp" type="image/webp">
+          <source media="(min-width: 640px)" srcset="assets/images/hero-banner-1024.webp" type="image/webp">
+          <img
+            id="heroBgImg"
+            src="assets/images/hero-banner-640.webp"
+            alt="Home cleaning professional mopping a sunlit modern living room with plants and teal sofa"
+            width="1920"
+            height="1080"
+            fetchpriority="high"
+            decoding="async"
+            onerror="this.onerror=null;this.closest('picture').querySelectorAll('source').forEach(function(s){s.remove()});this.src='assets/images/fallback-service.webp'">
+        </picture>
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="eyebrow hero-eyebrow">Local &amp; Online Service Marketplace</span>
+          <h1>Find the Right <span class="accent">Professional</span> for Every Job.</h1>
+          <p class="hero-copy">Discover trusted service providers, compare prices and book the services you need with confidence.</p>
+
+          <div class="hero-search-wrap">
+            <form class="hero-search" id="heroSearch" role="search" autocomplete="off">
+              <span class="hero-search-icon" data-icon="search" data-icon-size="18"></span>
+              <input
+                type="search"
+                id="heroSearchInput"
+                placeholder="Search home cleaning, AC repair, salon, web design…"
+                aria-label="Search services or providers"
+                aria-autocomplete="list"
+                aria-controls="heroSearchSuggestions"
+                aria-expanded="false">
+              <button class="hero-search-clear" id="heroSearchClear" type="button" aria-label="Clear search" hidden>
+                <span class="icon" data-icon="x" data-icon-size="16"></span>
+              </button>
+              <button class="btn btn-primary hero-search-btn" type="submit">Search</button>
+            </form>
+            <div class="hero-suggestions" id="heroSearchSuggestions" role="listbox" aria-label="Search suggestions" hidden></div>
+          </div>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="services.html">
+              Explore Services
+              <span class="icon" data-icon="arrow-right" data-icon-size="17"></span>
+            </a>
+            <a class="btn btn-lg hero-cta-secondary" href="register.html?role=merchant">
+              Become a Provider
+            </a>
+          </div>
+
+          <div class="hero-chips">
+            <span class="hero-chips-label">Popular:</span>
+            <a class="hero-chip" href="services.html?category=Home%20Services">Home Cleaning</a>
+            <a class="hero-chip" href="services.html?category=Repairs">AC &amp; Repairs</a>
+            <a class="hero-chip" href="services.html?category=Beauty%20%26%20Wellness">Salon</a>
+            <a class="hero-chip" href="services.html?category=Technology">Web Design</a>
+          </div>
+
+          <div class="hero-trust">
+            <span><span class="icon" data-icon="shield-check" data-icon-size="16"></span> Clear starting prices</span>
+            <span><span class="icon" data-icon="calendar-check" data-icon-size="16"></span> Simple slot requests</span>
+            <span><span class="icon" data-icon="clock" data-icon-size="16"></span> Real-time status tracking</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Categories with Local Photography -->
+    <section class="section" id="categories" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Category discovery</span>
+            <h2>Popular service categories</h2>
+            <p>Browse real services across home upkeep, technology, repairs, grooming, learning and events.</p>
+          </div>
+          <a class="btn btn-outline" href="services.html">
+            All categories
+            <span class="icon" data-icon="arrow-right" data-icon-size="16"></span>
+          </a>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Trending Services -->
+    <section class="section section-alt" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Most requested</span>
+            <h2>Trending services</h2>
+            <p>Compare packages, estimated durations and starting prices from sample local providers.</p>
+          </div>
+          <a class="btn btn-outline" href="services.html?sort=popular">View all services</a>
+        </div>
+        <div class="service-grid" id="trendingServices"></div>
+      </div>
+    </section>
+
+    <!-- Featured Service Providers -->
+    <section class="section" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Independent professionals</span>
+            <h2>Featured service providers</h2>
+            <p>Sample studios and technicians demonstrating how provider profiles appear in MultiClient.</p>
+          </div>
+        </div>
+        <div class="provider-grid" id="featuredProviders"></div>
+      </div>
+    </section>
+
+    <!-- Highly Rated Services -->
+    <section class="section section-alt" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Top quality</span>
+            <h2>Highly rated services</h2>
+            <p>Top-scoring demo listings sorted by sample customer ratings.</p>
+          </div>
+          <a class="btn btn-outline" href="services.html">Explore marketplace</a>
+        </div>
+        <div class="service-grid" id="topRatedServices"></div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works" data-reveal>
+      <div class="container">
+        <div class="section-head section-head-center">
+          <span class="eyebrow">Simple workflow</span>
+          <h2>How MultiClient works</h2>
+          <p>From discovering a specialist to confirming your appointment — clear and predictable at every step.</p>
+        </div>
+        <div class="how-grid">
+          <article class="how-card">
+            <div class="step-badge">
+              <span class="step-num">01</span>
+              <span class="icon muted" data-icon="search" data-icon-size="20"></span>
+            </div>
+            <h3>Compare services</h3>
+            <p>Filter by category, location, rating and starting price to shortlist the right professional for your job.</p>
+          </article>
+          <article class="how-card">
+            <div class="step-badge">
+              <span class="step-num">02</span>
+              <span class="icon muted" data-icon="calendar-check" data-icon-size="20"></span>
+            </div>
+            <h3>Request a preferred slot</h3>
+            <p>Pick a date and time that fits your schedule and include helpful notes before sending your request.</p>
+          </article>
+          <article class="how-card">
+            <div class="step-badge">
+              <span class="step-num">03</span>
+              <span class="icon muted" data-icon="check-circle-2" data-icon-size="20"></span>
+            </div>
+            <h3>Track status &amp; review</h3>
+            <p>Providers accept or decline requests in their dashboard. Follow updates and share feedback after completion.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits for Customers & Merchants -->
+    <section class="section section-alt" id="for-providers" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Built for both sides</span>
+            <h2>One platform for customers and providers</h2>
+            <p>Designed to streamline booking discovery for clients and daily operations for service businesses.</p>
+          </div>
+        </div>
+        <div class="benefits-split">
+          <article class="benefit-card">
+            <div class="benefit-card-head">
+              <div>
+                <span class="eyebrow">For customers</span>
+                <h3 style="margin-top:8px">Book with clarity and control</h3>
+              </div>
+              <span class="benefit-icon" data-icon="users" data-icon-size="22"></span>
+            </div>
+            <p>Keep all your home, digital and personal service requests organized in one dedicated workspace.</p>
+            <ul class="benefit-list">
+              <li><span data-icon="check-circle-2" data-icon-size="17"></span><span>Upfront starting prices and service durations before requesting</span></li>
+              <li><span data-icon="check-circle-2" data-icon-size="17"></span><span>Save favourites to compare options across visits</span></li>
+              <li><span data-icon="check-circle-2" data-icon-size="17"></span><span>Track pending, confirmed and completed bookings in real time</span></li>
+              <li><span data-icon="check-circle-2" data-icon-size="17"></span><span>Cancel upcoming requests or leave ratings after completion</span></li>
+            </ul>
+            <a class="btn btn-outline" href="register.html" style="align-self:flex-start;margin-top:auto">Create customer account</a>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-card-head">
+              <div>
+                <span class="eyebrow">For merchants</span>
+                <h3 style="margin-top:8px">Grow your service business</h3>
+              </div>
+              <span class="benefit-icon red" data-icon="store" data-icon-size="22"></span>
+            </div>
+            <p>Manage listings, bookings, customer history and analytics charts from a modern merchant dashboard.</p>
+            <ul class="benefit-list">
+              <li><span data-icon="check-circle-2" data-icon-size="17"></span><span>Publish, edit, hide or remove service listings in seconds</span></li>
+              <li><span data-icon="check-circle-2" data-icon-size="17"></span><span>Accept, decline or complete booking requests from one table</span></li>
+              <li><span data-icon="check-circle-2" data-icon-size="17"></span><span>Monitor booking trends and category demand with interactive charts</span></li>
+              <li><span data-icon="check-circle-2" data-icon-size="17"></span><span>View customer repeat bookings and submitted reviews</span></li>
+            </ul>
+            <a class="btn btn-primary" href="register.html?role=merchant" style="align-self:flex-start;margin-top:auto">Become a provider</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials (Clearly labelled demo content) -->
+    <section class="section" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Feedback preview</span>
+            <h2>What users appreciate</h2>
+            <p>Representative demo testimonials showing how verified reviews will display once live data connects.</p>
+          </div>
+        </div>
+        <div class="testimonial-grid" id="testimonialGrid"></div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="section section-tight" data-reveal>
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-banner-copy">
+            <span class="eyebrow">Get started today</span>
+            <h2>Ready to book your next service or list your skills?</h2>
+            <p>Explore available local services or open the merchant workspace to preview dashboards and interactive analytics.</p>
+            <div class="hero-ctas" style="margin-top:6px">
+              <a class="btn btn-primary btn-lg" href="services.html">Explore Services</a>
+              <a class="btn btn-green btn-lg" href="register.html?role=merchant">Become a Provider</a>
+            </div>
+          </div>
+          <div class="cta-banner-media">
+            <img
+              src="assets/images/hero-secondary.webp"
+              alt="Home cleaning specialist wiping interior window shutters"
+              loading="lazy"
+              decoding="async"
+              onerror="this.onerror=null;this.src='assets/images/fallback-service.webp'">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer data-site-footer></footer>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>(function(){var t;try{t=localStorage.getItem("multiclient_theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Customer dashboard on MultiClient, a demo service marketplace.">
+  <title>Customer Dashboard — MultiClient</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/profile-storage.js" defer></script>
+  <script src="js/profile-image.js" defer></script>
+  <script src="js/settings.js" defer></script>
+  <script src="js/sidebar.js" defer></script>
+  <script src="js/dashboards.js" defer></script>
+</head>
+<body class="is-dashboard" data-dashboard="customer">
+  <div class="dash-shell" id="dashShell">
+    <aside class="dash-sidebar" id="dashSidebar"></aside>
+    <div class="dash-backdrop" id="dashBackdrop"></div>
+
+    <div class="dash-content-wrap">
+      <header class="dash-topbar" id="dashTopbar"></header>
+
+      <main class="dash-main">
+        <!-- OVERVIEW -->
+        <section class="dash-view" data-dash-view="overview">
+          <div class="dash-page-head">
+            <div style="display:flex;align-items:center;gap:14px">
+              <span class="dash-avatar green" data-global-avatar style="width:48px;height:48px;border-radius:50%;font-size:1.05rem">DC</span>
+              <div>
+                <h1>Hello, <span id="customerGreeting">there</span></h1>
+                <p>Track your booking requests, saved services and completed reviews.</p>
+              </div>
+            </div>
+            <div class="dash-head-actions">
+              <a class="btn btn-primary" href="services.html">
+                <span class="icon" data-icon="compass" data-icon-size="16"></span>
+                Explore services
+              </a>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Total requests</span><span class="stat-icon" data-icon="calendar-check" data-icon-size="17"></span></div>
+              <strong class="stat-value" id="customerBookingCount">0</strong>
+              <span class="stat-meta">Saved in this browser</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Pending</span><span class="stat-icon amber" data-icon="clock" data-icon-size="17"></span></div>
+              <strong class="stat-value" id="customerPendingCount">0</strong>
+              <span class="stat-meta">Awaiting provider reply</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Completed</span><span class="stat-icon green" data-icon="check-circle-2" data-icon-size="17"></span></div>
+              <strong class="stat-value" id="customerCompletedCount">0</strong>
+              <span class="stat-meta">Ready to review</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Favourites</span><span class="stat-icon red" data-icon="heart" data-icon-size="17"></span></div>
+              <strong class="stat-value" id="customerFavCount">0</strong>
+              <span class="stat-meta">Saved marketplace listings</span>
+            </article>
+          </div>
+
+          <div class="quick-actions">
+            <a class="quick-action-btn" href="services.html">
+              <span class="stat-icon red" data-icon="search" data-icon-size="17"></span>
+              <span>Find a service<small>Browse all categories</small></span>
+            </a>
+            <button class="quick-action-btn" type="button" data-view-target="bookings">
+              <span class="stat-icon amber" data-icon="calendar-check" data-icon-size="17"></span>
+              <span>My bookings<small>Check status or cancel</small></span>
+            </button>
+            <button class="quick-action-btn" type="button" data-view-target="favourites">
+              <span class="stat-icon green" data-icon="heart" data-icon-size="17"></span>
+              <span>Saved services<small>Quick access to shortlist</small></span>
+            </button>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><h2>Recent booking activity</h2><p>Latest requests submitted from this browser.</p></div>
+              <button class="btn btn-outline btn-sm" type="button" data-view-target="bookings">View all</button>
+            </div>
+            <div id="customerOverviewBookings"></div>
+          </section>
+        </section>
+
+        <!-- MY BOOKINGS -->
+        <section class="dash-view" data-dash-view="bookings" hidden>
+          <div class="dash-page-head">
+            <div><h1>My bookings</h1><p>Manage pending requests, cancel upcoming slots or review completed services.</p></div>
+            <a class="btn btn-primary" href="services.html">Book a service</a>
+          </div>
+          <section class="panel">
+            <div id="customerBookingList"></div>
+          </section>
+        </section>
+
+        <!-- FAVOURITES -->
+        <section class="dash-view" data-dash-view="favourites" hidden>
+          <div class="dash-page-head">
+            <div><h1>Favourite services</h1><p>Listings you saved while browsing the marketplace.</p></div>
+            <a class="btn btn-outline" href="services.html">Browse more</a>
+          </div>
+          <div class="service-grid" id="customerFavouritesGrid"></div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="dash-view" data-dash-view="reviews" hidden>
+          <div class="dash-page-head">
+            <div><h1>My reviews</h1><p>Feedback you have submitted on completed bookings.</p></div>
+          </div>
+          <section class="panel">
+            <div id="customerReviewsList"></div>
+          </section>
+        </section>
+
+        <!-- PROFILE & SETTINGS WORKSPACE -->
+        <section class="dash-view" data-dash-view="settings" hidden>
+          <div class="dash-page-head">
+            <div>
+              <h1>Account &amp; Settings</h1>
+              <p>Manage your profile photo, personal details, theme, notifications and preferences.</p>
+            </div>
+          </div>
+          <div data-settings-root></div>
+        </section>
+
+        <!-- HELP -->
+        <section class="dash-view" data-dash-view="help" hidden>
+          <div class="dash-page-head">
+            <div><h1>Help &amp; Support</h1><p>Frequently asked questions for this demo workspace.</p></div>
+          </div>
+          <section class="panel" style="max-width:720px;display:grid;gap:16px">
+            <div><strong>Is real payment collected?</strong><p class="muted" style="font-size:.9rem;margin-top:4px">No. All booking requests are stored locally in your browser until the Express/MongoDB backend is connected.</p></div>
+            <div><strong>How do I leave a review?</strong><p class="muted" style="font-size:.9rem;margin-top:4px">Sign in with the demo merchant account, accept and mark a booking Completed, then return here to rate it.</p></div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

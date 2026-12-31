@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>(function(){var t;try{t=localStorage.getItem("multiclient_theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Services on MultiClient, a demo service marketplace.">
+  <title>Explore Services — MultiClient</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/services.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/router.js" defer></script>
+</head>
+<body>
+  <header data-site-header></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">The marketplace</span>
+        <h1>Explore services</h1>
+        <p>Browse services from independent providers. Filter by category, price, rating and location to find the right fit.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="market-filters">
+          <input class="field" type="search" id="serviceSearch" placeholder="Search service or provider" aria-label="Search services or providers">
+          <select class="filter-control" id="categoryFilter" aria-label="Filter by category">
+            <option value="">All categories</option>
+            <option>Technology</option>
+            <option>Home Services</option>
+            <option>Beauty &amp; Wellness</option>
+            <option>Repairs</option>
+            <option>Education</option>
+            <option>Events</option>
+            <option>Business</option>
+            <option>Automotive</option>
+            <option>Other</option>
+          </select>
+          <select class="filter-control" id="priceFilter" aria-label="Maximum price">
+            <option value="">Any price</option>
+            <option value="500">Up to ₹500</option>
+            <option value="1000">Up to ₹1,000</option>
+            <option value="2000">Up to ₹2,000</option>
+            <option value="5000">Up to ₹5,000</option>
+          </select>
+          <select class="filter-control" id="ratingFilter" aria-label="Minimum rating">
+            <option value="">Any rating</option>
+            <option value="4.5">4.5 and up</option>
+            <option value="4.8">4.8 and up</option>
+          </select>
+          <select class="filter-control" id="locationFilter" aria-label="Location">
+            <option value="">All locations</option>
+          </select>
+          <select class="filter-control" id="sortFilter" aria-label="Sort services">
+            <option value="recommended">Recommended</option>
+            <option value="popular">Most popular</option>
+            <option value="price-low">Price: low to high</option>
+            <option value="price-high">Price: high to low</option>
+            <option value="rating">Top rated</option>
+          </select>
+          <label class="filter-check"><input type="checkbox" id="availableFilter"> Available only</label>
+          <label class="filter-check"><input type="checkbox" id="favouriteFilter"> Favourites only</label>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-outline btn-sm" id="viewToggle" type="button" aria-pressed="false" style="flex:1">
+              <span class="icon" data-icon="list" data-icon-size="15"></span> List view
+            </button>
+            <button class="btn btn-ghost btn-sm" id="resetFilters" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="results-line">
+          <span id="resultCount" role="status">Showing services</span>
+          <span>All prices shown are starting prices (sample data)</span>
+        </div>
+
+        <div class="service-grid" id="serviceResults"></div>
+
+        <p style="text-align:center;margin-top:28px">
+          <button class="btn btn-outline" id="loadMore" type="button">Load more services</button>
+        </p>
+
+        <dialog class="modal" id="detailModal" aria-labelledby="detailTitle">
+          <img class="modal-photo" id="detailPhoto" src="assets/images/fallback-service.webp" alt="">
+          <h2 id="detailTitle"></h2>
+          <p id="detailText"></p>
+          <p id="detailMeta" style="font-size:0.84rem;color:var(--text-secondary)"></p>
+          <div class="modal-actions">
+            <button class="btn btn-outline" data-modal-close type="button">Close</button>
+            <a class="btn btn-primary" id="detailBook">Book now</a>
+          </div>
+        </dialog>
+      </div>
+    </section>
+  </main>
+
+  <footer data-site-footer></footer>
+</body>
+</html>

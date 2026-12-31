@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>(function(){var t;try{t=localStorage.getItem("multiclient_theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Merchant dashboard and analytics on MultiClient.">
+  <title>Merchant Dashboard — MultiClient</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <script src="js/vendor/chart.umd.min.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/profile-storage.js" defer></script>
+  <script src="js/profile-image.js" defer></script>
+  <script src="js/settings.js" defer></script>
+  <script src="js/analytics-data.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/sidebar.js" defer></script>
+  <script src="js/dashboards.js" defer></script>
+</head>
+<body class="is-dashboard" data-dashboard="merchant">
+  <div class="dash-shell" id="dashShell">
+    <aside class="dash-sidebar" id="dashSidebar"></aside>
+    <div class="dash-backdrop" id="dashBackdrop"></div>
+
+    <div class="dash-content-wrap">
+      <header class="dash-topbar" id="dashTopbar"></header>
+
+      <main class="dash-main">
+        <!-- OVERVIEW -->
+        <section class="dash-view" data-dash-view="overview">
+          <div class="dash-page-head">
+            <div style="display:flex;align-items:center;gap:14px">
+              <span class="dash-avatar" data-global-avatar style="width:48px;height:48px;border-radius:50%;font-size:1.05rem">DM</span>
+              <div>
+                <h1>Welcome, <span id="merchantGreeting">provider</span></h1>
+                <p>Monitor listings, incoming booking requests and sample performance analytics.</p>
+              </div>
+            </div>
+            <div class="dash-head-actions">
+              <button class="btn btn-outline" type="button" data-view-target="analytics">
+                <span class="icon" data-icon="bar-chart-3" data-icon-size="16"></span>
+                Full analytics
+              </button>
+              <button class="btn btn-green" type="button" data-view-target="add-service">
+                <span class="icon" data-icon="plus-circle" data-icon-size="16"></span>
+                Add service
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Total services</span><span class="stat-icon" data-icon="briefcase" data-icon-size="17"></span></div>
+              <strong class="stat-value" id="merchantTotalServices">0</strong>
+              <span class="stat-meta">Published under your account</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Live listings</span><span class="stat-icon green" data-icon="check-circle-2" data-icon-size="17"></span></div>
+              <strong class="stat-value" id="merchantActiveServices">0</strong>
+              <span class="stat-meta">Visible in marketplace</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Booking requests</span><span class="stat-icon red" data-icon="calendar-check" data-icon-size="17"></span></div>
+              <strong class="stat-value" id="merchantBookingCount">0</strong>
+              <span class="stat-meta">Stored in this browser</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Pending action</span><span class="stat-icon amber" data-icon="clock" data-icon-size="17"></span></div>
+              <strong class="stat-value" id="merchantPendingCount">0</strong>
+              <span class="stat-meta">Waiting for accept/reject</span>
+            </article>
+          </div>
+
+          <div class="charts-toolbar">
+            <div class="charts-toolbar-left">
+              <span class="demo-badge" data-period-badge>Test data &middot; Last 30 days</span>
+              <span class="muted" style="font-size:.82rem">Clearly labelled sample figures — not live revenue.</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <label for="overviewPeriod" class="sr-only">Analytics period</label>
+              <select class="filter-control" id="overviewPeriod" data-period-select aria-label="Select analytics period">
+                <option value="7d">Last 7 days</option>
+                <option value="30d" selected>Last 30 days</option>
+                <option value="90d">Last 90 days</option>
+                <option value="12m">Last 12 months</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <article class="chart-card span-8">
+              <div class="chart-card-head">
+                <div><h3>Revenue overview</h3><p>Sample revenue trend by selected period</p></div>
+                <span class="status status-active">Line chart</span>
+              </div>
+              <div class="chart-canvas-wrap"><canvas id="mRevenueChart"></canvas></div>
+            </article>
+
+            <article class="chart-card span-4">
+              <div class="chart-card-head">
+                <div><h3>Booking status distribution</h3><p>Sample breakdown by state</p></div>
+              </div>
+              <div class="chart-canvas-wrap"><canvas id="mStatusChart"></canvas></div>
+            </article>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><h2>Recent booking requests</h2><p>Accept, reject or mark confirmed jobs complete.</p></div>
+              <button class="btn btn-outline btn-sm" type="button" data-view-target="bookings">View all bookings</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Service</th><th>Customer</th><th>Schedule</th><th>Price</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="merchantOverviewBookings"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="dash-view" data-dash-view="analytics" hidden>
+          <div class="dash-page-head">
+            <div>
+              <h1>Analytics</h1>
+              <p>Interactive booking trends, category performance and service popularity.</p>
+            </div>
+            <div class="dash-head-actions">
+              <button class="btn btn-outline btn-sm" type="button" id="toggleEmptyChartDemo">Preview empty state</button>
+              <select class="filter-control" data-period-select aria-label="Analytics time range" style="width:auto;min-width:160px;min-height:38px">
+                <option value="7d">Last 7 days</option>
+                <option value="30d" selected>Last 30 days</option>
+                <option value="90d">Last 90 days</option>
+                <option value="12m">Last 12 months</option>
+              </select>
+            </div>
+          </div>
+
+         
+          <div class="charts-grid">
+            <article class="chart-card span-12">
+              <div class="chart-card-head">
+                <div><h3>Booking analytics</h3><p>Confirmed, pending and completed bookings over time</p></div>
+                <span class="demo-badge" data-period-badge>Test data &middot; Last 30 days</span>
+              </div>
+              <div class="chart-canvas-wrap tall"><canvas id="mBookingsChart"></canvas></div>
+            </article>
+
+            <article class="chart-card">
+              <div class="chart-card-head">
+                <div><h3>Service category performance</h3><p>Number of sample bookings per category</p></div>
+              </div>
+              <div class="chart-canvas-wrap"><canvas id="mCategoryChart"></canvas></div>
+            </article>
+
+            <article class="chart-card">
+              <div class="chart-card-head">
+                <div><h3>Service popularity</h3><p>Top requested sample services</p></div>
+              </div>
+              <div class="chart-canvas-wrap"><canvas id="mPopularityChart"></canvas></div>
+            </article>
+
+            <article class="chart-card span-12">
+              <div class="chart-card-head">
+                <div><h3>Merchant performance</h3><p>Sample revenue vs completed booking volume</p></div>
+              </div>
+              <div class="chart-canvas-wrap tall"><canvas id="mPerformanceChart"></canvas></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- MY SERVICES -->
+        <section class="dash-view" data-dash-view="services" hidden>
+          <div class="dash-page-head">
+            <div><h1>My services</h1><p>Edit, hide or remove listings published under your merchant profile.</p></div>
+            <button class="btn btn-green" type="button" data-view-target="add-service">
+              <span class="icon" data-icon="plus-circle" data-icon-size="16"></span>
+              Add service
+            </button>
+          </div>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Your service listings</h2>
+              <span class="muted" id="merchantListingCount">0 listings</span>
+            </div>
+            <div id="merchantServiceList"></div>
+          </section>
+        </section>
+
+        <!-- ADD / EDIT SERVICE -->
+        <section class="dash-view" data-dash-view="add-service" hidden>
+          <div class="dash-page-head">
+            <div><h1>Add or edit service</h1><p>Publish a listing directly to the local demo marketplace.</p></div>
+            <span class="status status-active">Visible in demo marketplace</span>
+          </div>
+          <section class="panel" style="max-width:780px">
+            <form id="addServiceForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="serviceTitle">Service name</label>
+                  <input class="field" id="serviceTitle" required maxlength="70" placeholder="e.g. Laptop repair &amp; diagnostics">
+                </div>
+                <div class="form-group">
+                  <label for="serviceCategory">Category</label>
+                  <select class="filter-control" id="serviceCategory" required>
+                    <option value="">Select category</option>
+                    <option>Technology</option>
+                    <option>Home Services</option>
+                    <option>Beauty &amp; Wellness</option>
+                    <option>Repairs</option>
+                    <option>Education</option>
+                    <option>Events</option>
+                    <option>Business</option>
+                    <option>Automotive</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="servicePrice">Starting price (₹)</label>
+                  <input class="field" id="servicePrice" type="number" min="1" max="1000000" required placeholder="500">
+                </div>
+                <div class="form-group">
+                  <label for="serviceDuration">Estimated duration</label>
+                  <input class="field" id="serviceDuration" required maxlength="40" placeholder="e.g. 1–2 hours">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="serviceLocation">Service location</label>
+                <input class="field" id="serviceLocation" maxlength="60" placeholder="e.g. Balasore or Online">
+              </div>
+              <div class="form-group">
+                <label for="serviceDescription">Description</label>
+                <textarea class="field" id="serviceDescription" required minlength="15" maxlength="280" placeholder="Explain clearly what customers can expect from this service…"></textarea>
+                <span class="form-help">15–280 characters.</span>
+              </div>
+              <button class="btn btn-primary" type="submit">Publish service listing</button>
+            </form>
+          </section>
+        </section>
+
+        <!-- BOOKINGS -->
+        <section class="dash-view" data-dash-view="bookings" hidden>
+          <div class="dash-page-head">
+            <div><h1>Bookings</h1><p>Filter and respond to all customer booking requests.</p></div>
+            <select class="filter-control" id="merchantBookingFilter" aria-label="Filter bookings by status" style="width:auto;min-width:160px;min-height:40px">
+              <option value="all">All statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Completed">Completed</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <section class="panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Service</th><th>Customer</th><th>Schedule</th><th>Price</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="merchantBookingTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section class="dash-view" data-dash-view="customers" hidden>
+          <div class="dash-page-head">
+            <div><h1>Customers</h1><p>Clients who have submitted booking requests to your listings.</p></div>
+          </div>
+          <section class="panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Customer</th><th>Total requests</th><th>Request value</th><th>Last booking date</th></tr>
+                </thead>
+                <tbody id="merchantCustomersBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="dash-view" data-dash-view="reviews" hidden>
+          <div class="dash-page-head">
+            <div><h1>Reviews</h1><p>Ratings and comments posted by customers on completed jobs.</p></div>
+          </div>
+          <section class="panel">
+            <div id="merchantReviewsList"></div>
+          </section>
+        </section>
+
+        <!-- EARNINGS -->
+        <section class="dash-view" data-dash-view="earnings" hidden>
+          <div class="dash-page-head">
+            <div><h1>Earnings</h1><p>Completed booking value in this browser demo (no real payments).</p></div>
+          </div>
+          <div class="stats-grid three">
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Completed booking value</span><span class="stat-icon green" data-icon="wallet" data-icon-size="17"></span></div>
+              <strong class="stat-value" id="merchantCompletedValue">₹0</strong>
+              <span class="stat-meta">From local browser bookings</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Completed jobs</span><span class="stat-icon" data-icon="check-circle-2" data-icon-size="17"></span></div>
+              <strong class="stat-value" id="merchantCompletedCount">0</strong>
+              <span class="stat-meta">Marked Completed</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-top"><span class="stat-label">Payment gateway</span><span class="stat-icon amber" data-icon="shield-check" data-icon-size="17"></span></div>
+              <strong class="stat-value" style="font-size:1.25rem;padding-top:6px">Planned</strong>
+              <span class="stat-meta">Express/MongoDB phase</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="dash-view" data-dash-view="reports" hidden>
+          <div class="dash-page-head">
+            <div><h1>Reports</h1><p>Export-ready summary views planned for backend integration.</p></div>
+          </div>
+          <section class="panel">
+            <div class="empty-state">
+              <span class="empty-state-icon" data-icon="file-text" data-icon-size="20"></span>
+              <strong>Server-side CSV &amp; PDF exports coming soon</strong>
+              <span>Once Express APIs and MongoDB are connected, monthly payout and booking statements will be downloadable here.</span>
+            </div>
+          </section>
+        </section>
+
+        <!-- PROFILE & SETTINGS WORKSPACE -->
+        <section class="dash-view" data-dash-view="settings" hidden>
+          <div class="dash-page-head">
+            <div>
+              <h1>Account &amp; Settings</h1>
+              <p>Manage your profile photo, personal details, business branding, theme, notifications and security.</p>
+            </div>
+          </div>
+          <div data-settings-root></div>
+        </section>
+
+        <!-- HELP -->
+        <section class="dash-view" data-dash-view="help" hidden>
+          <div class="dash-page-head">
+            <div><h1>Help &amp; Support</h1><p>Quick guide to the merchant demo workspace.</p></div>
+          </div>
+          <section class="panel" style="max-width:720px;display:grid;gap:16px">
+            <div><strong>Where are analytics figures coming from?</strong><p class="muted" style="font-size:.9rem;margin-top:4px">All charts use clearly labelled sample data inside <code>public/js/analytics-data.js</code>. Swap that module for API fetches once MongoDB is connected.</p></div>
+            <div><strong>Can I hide a service temporarily?</strong><p class="muted" style="font-size:.9rem;margin-top:4px">Yes. Open My Services and click Hide to pause visibility without deleting your listing.</p></div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

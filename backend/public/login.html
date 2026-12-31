@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>(function(){var t;try{t=localStorage.getItem("multiclient_theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Log in on MultiClient, a demo service marketplace.">
+  <title>Log in — MultiClient</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/services.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/router.js" defer></script>
+</head>
+<body>
+  <header data-site-header></header>
+
+  <main class="container auth-wrap">
+    <aside class="auth-aside">
+      <span class="eyebrow">MultiClient workspace</span>
+      <h2>Your bookings and services in one place</h2>
+      <p>Track appointment requests, review completed jobs or manage your service listings and analytics charts.</p>
+      <div class="auth-aside-media">
+        <img src="assets/images/provider-spotlight.webp" alt="Bright modern service studio interior" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/fallback-service.webp'">
+      </div>
+      <p style="font-size:0.82rem">Demo accounts only — do not enter a real password.</p>
+    </aside>
+
+    <section class="auth-card">
+      <span class="eyebrow">Welcome back</span>
+      <h1>Log in to MultiClient</h1>
+      <p>Access your customer or merchant dashboard.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email address</label>
+          <input class="field" id="loginEmail" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input class="field" id="loginPassword" name="password" type="password" placeholder="Enter any demo password" required minlength="4" autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">
+          Log in
+          <span class="icon" data-icon="arrow-right" data-icon-size="16"></span>
+        </button>
+      </form>
+      <div class="demo-note"><strong>Prototype login:</strong> pick one of the sample accounts below. Passwords are only length-checked locally in this frontend demo.</div>
+      <div class="demo-accounts">
+        <button type="button" class="demo-account" data-demo-email="customer@demo.com"><strong>Customer demo</strong>customer@demo.com</button>
+        <button type="button" class="demo-account" data-demo-email="merchant@demo.com"><strong>Merchant demo</strong>merchant@demo.com</button>
+      </div>
+      <div class="auth-switch">New to MultiClient? <a href="register.html">Create an account</a></div>
+    </section>
+  </main>
+
+  <footer data-site-footer></footer>
+</body>
+</html>

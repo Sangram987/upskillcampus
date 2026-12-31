@@ -1,0 +1,210 @@
+/* ==========================================================================
+   MultiClient Design Tokens — Unified Light & Dark Theme System
+   Single source of truth for all colors, surfaces, borders, radii & motion.
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core surfaces */
+  --bg: #0B0F14;
+  --bg-soft: #111827;
+  --surface: #1B2633;
+  --surface-2: #212E3D;
+  --surface-3: #283647;
+  --surface-elevated: #1E2A38;
+
+  /* Borders & hairlines */
+  --line: #273242;
+  --line-strong: #37475B;
+  --line-subtle: rgba(255, 255, 255, 0.06);
+
+  /* Text hierarchy */
+  --text: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --muted: #94A3B8;
+  --subtle: #78889C;
+
+  /* Brand accents */
+  --red: #E63946;
+  --red-dark: #C82835;
+  --red-hover: #D42E3C;
+  --red-soft: rgba(230, 57, 70, 0.14);
+  --red-text: #FF7B86;
+  --on-red: #FFFFFF;
+
+  --green: #25C46A;
+  --green-dark: #19A255;
+  --green-soft: rgba(37, 196, 106, 0.14);
+  --green-text: #4ADE8A;
+  --on-green: #051A0E;
+
+  /* Semantic accents */
+  --amber: #F4BD4F;
+  --amber-soft: rgba(244, 189, 79, 0.14);
+  --amber-text: #F8CE74;
+
+  --blue: #60A5FA;
+  --blue-soft: rgba(96, 165, 250, 0.14);
+  --blue-text: #93C5FD;
+
+  /* Chrome & overlays */
+  --header-bg: rgba(11, 15, 20, 0.88);
+  --sidebar-bg: #0E141C;
+  --scrim: rgba(3, 6, 10, 0.72);
+  --tint: rgba(255, 255, 255, 0.045);
+  --tint-hover: rgba(255, 255, 255, 0.08);
+  --hero-image-overlay: linear-gradient(90deg, rgba(11, 15, 20, 0.90) 0%, rgba(11, 15, 20, 0.78) 32%, rgba(11, 15, 20, 0.36) 52%, rgba(11, 15, 20, 0.08) 72%, rgba(11, 15, 20, 0.02) 100%);
+  --hero-image-overlay-mobile: linear-gradient(180deg, rgba(11, 15, 20, 0.84) 0%, rgba(11, 15, 20, 0.68) 56%, rgba(11, 15, 20, 0.42) 100%);
+  --hero-bottom-fade: linear-gradient(180deg, rgba(11, 15, 20, 0) 0%, #0B0F14 100%);
+  --hero-text: #F8FAFC;
+  --hero-copy: #D5DEE8;
+  --hero-muted: #CBD5E1;
+  --hero-chip-bg: rgba(17, 24, 39, 0.72);
+  --hero-chip-border: rgba(255, 255, 255, 0.16);
+  --hero-chip-text: #F1F5F9;
+  --hero-secondary-bg: rgba(17, 24, 39, 0.72);
+  --hero-secondary-border: rgba(255, 255, 255, 0.24);
+  --hero-secondary-text: #F8FAFC;
+  --hero-search-bg: rgba(17, 24, 39, 0.88);
+  --hero-search-border: rgba(255, 255, 255, 0.20);
+  --photo-scrim: linear-gradient(180deg, rgba(11, 15, 20, 0.08) 0%, rgba(11, 15, 20, 0.68) 100%);
+  --hero-glow-red: rgba(230, 57, 70, 0.12);
+  --hero-glow-green: rgba(37, 196, 106, 0.10);
+
+  /* Elevation */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.36);
+
+  /* Chart tokens */
+  --chart-grid: rgba(148, 163, 184, 0.13);
+  --chart-tick: #94A3B8;
+  --chart-tooltip-bg: #0F172A;
+  --chart-tooltip-border: #334155;
+  --chart-tooltip-text: #F8FAFC;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core surfaces */
+  --bg: #F6F7F4;
+  --bg-soft: #EFF2ED;
+  --surface: #FFFFFF;
+  --surface-2: #F9FAF7;
+  --surface-3: #E6ECE3;
+  --surface-elevated: #FFFFFF;
+
+  /* Borders & hairlines */
+  --line: #DCE2D8;
+  --line-strong: #C4CEC0;
+  --line-subtle: rgba(20, 30, 24, 0.06);
+
+  /* Text hierarchy */
+  --text: #141E18;
+  --text-secondary: #334139;
+  --muted: #56635B;
+  --subtle: #6B7870;
+
+  /* Brand accents */
+  --red: #E63946;
+  --red-dark: #C42532;
+  --red-hover: #B81F2C;
+  --red-soft: rgba(230, 57, 70, 0.10);
+  --red-text: #B8202D;
+  --on-red: #FFFFFF;
+
+  --green: #189C52;
+  --green-dark: #127B40;
+  --green-soft: rgba(24, 156, 82, 0.11);
+  --green-text: #11713A;
+  --on-green: #FFFFFF;
+
+  /* Semantic accents */
+  --amber: #B97800;
+  --amber-soft: rgba(244, 189, 79, 0.22);
+  --amber-text: #855600;
+
+  --blue: #2563EB;
+  --blue-soft: rgba(37, 99, 235, 0.10);
+  --blue-text: #1D4ED8;
+
+  /* Chrome & overlays */
+  --header-bg: rgba(246, 247, 244, 0.90);
+  --sidebar-bg: #FFFFFF;
+  --scrim: rgba(20, 30, 24, 0.38);
+  --tint: rgba(20, 30, 24, 0.035);
+  --tint-hover: rgba(20, 30, 24, 0.07);
+  --hero-image-overlay: linear-gradient(90deg, rgba(246, 247, 244, 0.94) 0%, rgba(246, 247, 244, 0.84) 30%, rgba(246, 247, 244, 0.38) 50%, rgba(246, 247, 244, 0.04) 68%, rgba(246, 247, 244, 0) 100%);
+  --hero-image-overlay-mobile: linear-gradient(180deg, rgba(246, 247, 244, 0.92) 0%, rgba(246, 247, 244, 0.78) 54%, rgba(246, 247, 244, 0.32) 100%);
+  --hero-bottom-fade: linear-gradient(180deg, rgba(246, 247, 244, 0) 0%, #F6F7F4 100%);
+  --hero-text: #141E18;
+  --hero-copy: #2B3931;
+  --hero-muted: #425048;
+  --hero-chip-bg: rgba(255, 255, 255, 0.88);
+  --hero-chip-border: rgba(20, 30, 24, 0.14);
+  --hero-chip-text: #1E2C24;
+  --hero-secondary-bg: rgba(255, 255, 255, 0.90);
+  --hero-secondary-border: rgba(20, 30, 24, 0.22);
+  --hero-secondary-text: #141E18;
+  --hero-search-bg: rgba(255, 255, 255, 0.96);
+  --hero-search-border: rgba(20, 30, 24, 0.18);
+  --photo-scrim: linear-gradient(180deg, rgba(20, 30, 24, 0.06) 0%, rgba(20, 30, 24, 0.56) 100%);
+  --hero-glow-red: rgba(230, 57, 70, 0.06);
+  --hero-glow-green: rgba(37, 196, 106, 0.07);
+
+  /* Elevation */
+  --shadow-sm: 0 1px 4px rgba(20, 30, 24, 0.06), 0 1px 2px rgba(20, 30, 24, 0.04);
+  --shadow-md: 0 8px 24px rgba(20, 30, 24, 0.08);
+  --shadow-lg: 0 18px 42px rgba(20, 30, 24, 0.11);
+
+  /* Chart tokens */
+  --chart-grid: rgba(20, 30, 24, 0.08);
+  --chart-tick: #56635B;
+  --chart-tooltip-bg: #FFFFFF;
+  --chart-tooltip-border: #DCE2D8;
+  --chart-tooltip-text: #141E18;
+}
+
+/* Shared scale tokens */
+:root {
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+
+  --max: 1220px;
+  --header-h: 72px;
+  --sidebar-w: 256px;
+  --sidebar-w-collapsed: 72px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 320ms;
+}
+
+/* Smooth cross-theme transitions when toggled */
+.theme-changing,
+.theme-changing *,
+.theme-changing *::before,
+.theme-changing *::after {
+  transition:
+    background-color 220ms var(--ease),
+    color 220ms var(--ease),
+    border-color 220ms var(--ease),
+    box-shadow 220ms var(--ease) !important;
+}

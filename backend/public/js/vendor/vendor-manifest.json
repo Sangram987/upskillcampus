@@ -1,0 +1,9 @@
+{
+  "chart.js": {
+    "version": "4.6.4",
+    "file": "chart.umd.min.js",
+    "source": "https://registry.npmjs.org/chart.js/-/chart.js-4.6.4.tgz",
+    "license": "MIT",
+    "licenseFile": "CHARTJS-LICENSE.md"
+  }
+}

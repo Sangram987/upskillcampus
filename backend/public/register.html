@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>(function(){var t;try{t=localStorage.getItem("multiclient_theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create an account on MultiClient, a demo service marketplace.">
+  <title>Create account — MultiClient</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/services.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/router.js" defer></script>
+</head>
+<body>
+  <header data-site-header></header>
+
+  <main class="container auth-wrap">
+    <aside class="auth-aside">
+      <span class="eyebrow">Join MultiClient</span>
+      <h2>Book trusted services or grow your business</h2>
+      <p>Customers request appointments with upfront pricing. Service providers publish listings and manage requests from a clean dashboard.</p>
+      <div class="auth-aside-media">
+        <img src="assets/images/hero-secondary.webp" alt="Home cleaning specialist working in bright room" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/fallback-service.webp'">
+      </div>
+      <p style="font-size:0.82rem">Demo prototype — accounts are stored in your browser only.</p>
+    </aside>
+
+    <section class="auth-card">
+      <span class="eyebrow">Get started</span>
+      <h1>Create your account</h1>
+      <p>Choose whether you want to book services or offer them on MultiClient.</p>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="registerName">Full name</label>
+          <input class="field" id="registerName" name="name" type="text" placeholder="Your full name" required minlength="2" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="registerEmail">Email address</label>
+          <input class="field" id="registerEmail" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="registerRole">I want to join as</label>
+          <select class="filter-control" id="registerRole" name="role">
+            <option value="customer">Customer — book services</option>
+            <option value="merchant">Merchant — offer services</option>
+          </select>
+        </div>
+        <div class="form-group" id="businessNameGroup" hidden>
+          <label for="businessName">Business / studio name</label>
+          <input class="field" id="businessName" name="businessName" type="text" placeholder="Your business name">
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input class="field" id="registerPassword" name="password" type="password" required minlength="4" placeholder="At least 4 chars" autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm password</label>
+            <input class="field" id="confirmPassword" name="confirmPassword" type="password" required minlength="4" placeholder="Repeat password" autocomplete="new-password">
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">
+          Create account
+          <span class="icon" data-icon="arrow-right" data-icon-size="16"></span>
+        </button>
+      </form>
+      <div class="demo-note"><strong>Frontend prototype:</strong> profiles are saved locally in this browser. Passwords are not stored. Real authentication will be connected with Express &amp; MongoDB later.</div>
+      <div class="auth-switch">Already have an account? <a href="login.html">Log in</a></div>
+    </section>
+  </main>
+
+  <footer data-site-footer></footer>
+</body>
+</html>
